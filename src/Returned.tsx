@@ -41,8 +41,8 @@ export function Returned({ draft, policy, stage }: Props) {
       ) : (
         <>
           <p>
-            Paste signed Base64 XDR for this draft. Only the public source address goes to Testnet.
-            Never enter a secret key.
+            Paste the signed Base64 XDR. Only the public source address goes to Testnet. Never enter
+            a secret key.
           </p>
           <label>
             Signed Testnet envelope
@@ -58,7 +58,7 @@ export function Returned({ draft, policy, stage }: Props) {
                 const reject = /^S[A-Z2-7]{55}$/i.test(v) || v.length > 8192
                 setRaw(reject ? '' : v)
                 setError(
-                  reject ? 'Paste only a short signed envelope. Never enter a secret key.' : '',
+                  reject ? 'Paste only the signed XDR in Base64. Never enter a secret key.' : '',
                 )
               }}
             />
@@ -80,7 +80,7 @@ export function Returned({ draft, policy, stage }: Props) {
               {result.shortfall
                 ? 'Short by ' + result.shortfall
                 : result.redundant.length
-                  ? 'Check for surplus signatures'
+                  ? 'Check for extra signatures'
                   : 'Required weight met'}{' '}
               · {result.weight}/{result.required}
             </strong>
@@ -98,7 +98,7 @@ export function Returned({ draft, policy, stage }: Props) {
           <p>
             {stage
               ? 'Historical example only. No transaction was sent.'
-              : 'Policy, sequence and time matched at review. Later ledgers may reject. Weight alone doesn’t guarantee acceptance.'}
+              : 'Policy, time and sequence matched at review. A later ledger may reject it even with enough weight.'}
           </p>
           <button className="link" onClick={() => setResult(undefined)}>
             Clear result

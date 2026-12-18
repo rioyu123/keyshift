@@ -60,10 +60,8 @@ function Band({ metric, range, minimum }: { metric: string; range: Range; minimu
           {pass
             ? 'Meets both rules.'
             : current < floor
-              ? 'Increase the requirement by at least ' +
-                (floor - current) +
-                ' to meet the device rule.'
-              : 'Lower the requirement by at least ' +
+              ? 'Raise the threshold by at least ' + (floor - current) + ' to meet the device rule.'
+              : 'Lower the threshold by at least ' +
                 (current - ceiling) +
                 ' to survive the selected loss.'}
           {coalition.length > 0 && weight >= current && (
@@ -119,7 +117,7 @@ export default function PolicyTest({ data, goals, setGoals, review }: Props) {
       <div className="intro">
         <div>
           <h1>Policy test</h1>
-          <p>Can your team survive a lost device?</p>
+          <p>Can you still sign after losing a device?</p>
         </div>
         <button className="link reset-goals" onClick={() => setGoals(defaults)}>
           Reset goals
@@ -136,9 +134,9 @@ export default function PolicyTest({ data, goals, setGoals, review }: Props) {
       </div>
       <div className={'goal-answer' + (outOfRange ? ' over' : '')} role="status">
         <strong>{summary}</strong>
-        {outOfRange && <span>Reduce the goal or plan for more devices.</span>}
+        {outOfRange && <span>Lower a goal or add more devices.</span>}
       </div>
-      <div className="goal-caption">We test the loss of your strongest devices.</div>
+      <div className="goal-caption">We take the highest-weight devices offline first.</div>
       <div className="limit-grid" aria-live="polite">
         {scenarios.map(({ view, result: r }) => {
           const impossible = !r.payment.feasible || !r.change.feasible
@@ -168,7 +166,7 @@ export default function PolicyTest({ data, goals, setGoals, review }: Props) {
               <Band metric="Signer change" range={r.change} minimum={goals.change} />
               <p className="limit-next">
                 {sourceConflict
-                  ? 'Source threshold exceeds remaining weight. Review all three thresholds.'
+                  ? 'The source threshold exceeds the remaining weight. Check all three thresholds.'
                   : impossible
                     ? 'Separate keys or add a device. Thresholds alone won’t work.'
                     : r.pass
@@ -196,7 +194,7 @@ export default function PolicyTest({ data, goals, setGoals, review }: Props) {
           <strong>
             {canAdopt
               ? 'Current keys can approve the proposal'
-              : 'The current team cannot adopt this proposal'}
+              : 'Current keys cannot approve this proposal'}
           </strong>
           <span>
             Current weight {approval.available} · Need {approval.rotation.required}
@@ -204,26 +202,26 @@ export default function PolicyTest({ data, goals, setGoals, review }: Props) {
         </div>
       )}
       <section className="note">
-        <h3>{same ? 'Current and proposed have the same policy' : 'Reading the results'}</h3>
+        <h3>{same ? 'Current and Proposed use the same policy' : 'Reading the results'}</h3>
         <p>
           {same
             ? 'Use Edit policy under Proposed to test a change.'
             : canAdopt
-              ? 'Availability is assumed. Check actual access before acting.'
-              : 'Restore current signing weight first. Proposed signers cannot authorize their own addition.'}
+              ? 'Access is assumed. Verify it before acting.'
+              : 'Restore current signing weight first. New keys can’t approve their own addition.'}
         </p>
         <details className="compact-info">
           <summary>How the limits work</summary>
           <p>
-            Minimum weight enforces the device count and source threshold. Weight after loss is
-            capped at 255. Verify who controls each device.
+            The minimum enforces the device count and source threshold. The upper limit is capped at
+            255. Check who controls each device.
           </p>
         </details>
       </section>
       <section className="note check">
         <div>
           <h3>Export policy test</h3>
-          <p>Includes thresholds, weights, device groups and goals. Groupings may be sensitive.</p>
+          <p>Includes thresholds, weights, goals and potentially sensitive device groups.</p>
           <details className="compact-info">
             <summary>Run locally</summary>
             <p>

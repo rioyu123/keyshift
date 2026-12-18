@@ -125,7 +125,7 @@ export default function Checkins({ state, goals }: { state: Workspace; goals: Ta
         } catch {
           setSession(undefined)
           throw Error(
-            'Could not confirm the same signing policy on Testnet. Check-ins cleared. Reload this account and start again.',
+            'Couldn’t confirm the Testnet policy. Check-ins cleared. Reload the account and try again.',
           )
         }
       }
@@ -143,19 +143,19 @@ export default function Checkins({ state, goals }: { state: Workspace; goals: Ta
     <>
       <p>
         {practice
-          ? 'Temporary keys don’t prove access. Load a Testnet account in Current for a live check.'
-          : 'Verify the message before signing. No transaction. Never enter a secret key.'}
+          ? 'Practice keys don’t prove access. Load a Testnet account for a live check.'
+          : 'Check the message. Signing it authorizes no transaction. Never enter a secret key.'}
       </p>
       {!practice && (
         <p className="live-account">
           <b>Testnet · {shortKey(policy.signers.find((s) => s.master)!.id)}</b>
           <br />
-          Match the public key. Names are local.
+          Match the public key. Names stay local.
         </p>
       )}
       {!practice && (
         <p>
-          Horizon rechecks policy after each valid signature.{' '}
+          Keyshift rechecks the policy on Horizon after each valid signature.{' '}
           {refreshed && 'Last confirmed at ' + refreshed + '.'}
         </p>
       )}
@@ -221,7 +221,7 @@ export default function Checkins({ state, goals }: { state: Workspace; goals: Ta
           <details className="invite">
             <summary>Invite this signer on another device</summary>
             <p>
-              Share privately. Open simulator → Load account → Join a check-in. Verify the account
+              Share privately. Open Simulator → Load account → Join a check-in. Confirm the account
               together. Return the Base64 signature privately.
             </p>
             <button
@@ -301,10 +301,10 @@ export default function Checkins({ state, goals }: { state: Workspace; goals: Ta
         {result.rotation.allowed ? (
           <p>
             {essential.length
-              ? 'With just these check-ins, losing any one of these keys would block replacement — ' +
+              ? 'With these replies, replacement needs every key listed here · ' +
                 essential.map((s) => s.name).join(', ') +
                 '.'
-              : 'The checked keys can still authorize a replacement after any one of them goes missing.'}
+              : 'These keys can still replace a signer if any one goes offline.'}
           </p>
         ) : (
           <p>Still need {result.rotation.shortfall} more weight to change signers.</p>
@@ -318,7 +318,7 @@ export default function Checkins({ state, goals }: { state: Workspace; goals: Ta
           practice={practice}
         />
       )}
-      <p>Access check only. No transaction. Rehearsal unchanged.</p>
+      <p>No transaction. Your rehearsal stays unchanged.</p>
     </>
   )
 }

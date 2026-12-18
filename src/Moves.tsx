@@ -16,7 +16,7 @@ export default function Moves({
   if (!shown)
     return (
       <button className="link repair" onClick={() => setShown(true)}>
-        Can device separation fix this?
+        Can separating keys help?
       </button>
     )
   const p = data[view]
@@ -24,8 +24,8 @@ export default function Moves({
   if (!ids)
     return (
       <p role="status" className="repair">
-        <b>Separation alone cannot work.</b> Even one device per key falls short with these weights
-        and thresholds.
+        <b>Separating keys alone won’t work.</b> Even one device per key falls short with these
+        weights and thresholds.
       </p>
     )
   const groups = { ...data.groups }
@@ -45,13 +45,10 @@ export default function Moves({
         ))}
       </ul>
       <p>
-        {result.devices} devices · {result.remaining} weight remains after the selected loss budget.
-        Both goals pass with unchanged signer authority.
+        {result.devices} devices · {result.remaining} weight left after the tested losses. Both
+        goals pass with the same signing rules.
       </p>
-      <small>
-        Assumes exclusive custody on each new device. This is a comparison only. No device or key is
-        changed.
-      </small>
+      <small>Assumes separate custody on each new device. No keys move.</small>
     </div>
   )
 }

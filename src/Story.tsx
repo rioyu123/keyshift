@@ -118,13 +118,13 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
   const missing = replay ? lost : scene === 0 ? initialLoss : []
   const { available, payment, rotation } = assess(policy, missing)
   const title = shared
-    ? 'Four votes. Four phones.'
+    ? 'Four phones, one vote each.'
     : before
       ? 'Go back one day.'
       : !planned
         ? 'Maya lost her phone.'
         : missing.length === 1 && missing[0] === keys.Owner
-          ? 'Same loss. 3 votes left.'
+          ? 'Same loss, 3 votes left.'
           : missing.length === 1
             ? people.find((p) => p.id === missing[0])!.name + ' is offline.'
             : missing.length === 0
@@ -135,7 +135,7 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
     : before
       ? 'Maya still has her phone.'
       : !planned
-        ? 'She held 2 votes on a shared account.'
+        ? 'It held 2 of 4 votes.'
         : missing.length === 1
           ? !tried
             ? 'Try losing Leo’s phone too.'
@@ -146,17 +146,17 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
     : shared
       ? 'Lose any phone and keep 3 votes.'
       : before
-        ? 'Maya and Leo have the 3 votes to add Ava.'
+        ? 'Maya and Leo have 3 votes to add Ava.'
         : !planned
-          ? 'Leo and Sam can pay, but can’t add Ava.'
+          ? 'Leo and Sam can pay but can’t add Ava.'
           : available === 3
             ? missing[0] === keys.Owner
-              ? 'Ava’s vote makes 3. Both actions work.'
+              ? 'Ava’s vote brings the total to 3.'
               : 'Three phones can still do both.'
             : available === 4
               ? 'All four phones are on.'
               : payment.allowed
-                ? 'One more vote to add someone.'
+                ? 'Adding a teammate takes 1 more vote.'
                 : 'Bring back ' +
                   payment.shortfall +
                   ' more ' +
@@ -267,7 +267,7 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
                   role="switch"
                   aria-checked={!absent}
                   aria-label={name + ' phone available'}
-                  aria-description="Each phone contributes one vote when available."
+                  aria-description="Each available phone now counts as one vote."
                   onClick={() => {
                     setTried(true)
                     setLost((list) =>
@@ -299,9 +299,7 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
         <div className="story-actions">
           <p>
             <ShieldCheck aria-hidden />
-            {replay
-              ? 'Stellar Testnet is a practice network.'
-              : 'Stellar demo · No wallet or money'}
+            {replay ? 'Stellar Testnet is a practice network.' : 'Stellar demo · No wallet needed'}
           </p>
           <div className="story-buttons">
             {scene !== 0 && (
@@ -350,16 +348,16 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
               <>
                 {replay && <Comparison missing={missing} />}
                 <p>
-                  <b>{replay ? 'Same phones, different votes.' : 'One check is one vote.'}</b>{' '}
+                  <b>{replay ? 'Where the vote went.' : 'One check is one vote.'}</b>{' '}
                   {replay
-                    ? 'Each phone holds a signing key. Maya’s key went from two votes to one. Ava’s new key has one vote.'
-                    : 'This Stellar account needs 2 votes to pay and 3 to change who can sign. A vote is one unit of signing weight.'}
+                    ? 'Maya’s key went from 2 votes to 1. Ava’s new key holds the other vote.'
+                    : 'A signing key can hold several votes. Here, 2 votes let you pay and 3 let you change signers.'}
                 </p>
                 <p>
-                  <b>{planned ? 'The trade-off.' : 'Why plan ahead?'}</b>{' '}
+                  <b>{planned ? 'What changes for Maya?' : 'Why plan ahead?'}</b>{' '}
                   {planned
                     ? 'Maya can no longer pay alone. ' + paymentExample(payment, missing)
-                    : 'Leo and Sam have two votes together. They need Maya to add Ava. Ava can’t vote to add herself.'}
+                    : 'Leo and Sam have 2 votes. They need Maya to add Ava. Ava can’t approve her own addition.'}
                 </p>
                 <p className="story-map">
                   <b>Simulator names</b> · {people.map((p) => p.name + ' = ' + p.role).join(' · ')}.
@@ -369,7 +367,7 @@ export default function Story({ open }: { open: (page: 'home' | 'evidence') => v
                     Try losing a laptop <ArrowRight aria-hidden />
                   </a>
                   <a href="#film">
-                    Watch the 24s example <ArrowRight aria-hidden />
+                    Watch the 24s film <ArrowRight aria-hidden />
                   </a>
                 </div>
               </>

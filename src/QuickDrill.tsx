@@ -27,8 +27,8 @@ const moves = separate(policy, shared, goals)!
 const split = { ...shared, [moves[0]]: 'Spare' }
 const steps = [
   { title: 'Two keys share one laptop', action: 'Lose one laptop key' },
-  { title: 'One key lost. Two still work.', action: 'Lose the laptop' },
-  { title: 'One lost laptop takes two keys offline', action: 'Try an independent device' },
+  { title: 'One key offline. Two still work.', action: 'Lose the laptop' },
+  { title: 'One lost laptop takes two keys offline', action: 'Move a key to a spare device' },
   { title: 'One key per device', action: 'Back to rehearsal' },
 ]
 export function QuickDrill({ finish }: { finish: () => void }) {
@@ -87,10 +87,10 @@ export function QuickDrill({ finish }: { finish: () => void }) {
         <p>
           {
             [
-              'Survive one lost device. Require two to act.',
-              'One key down is fine. Now lose the laptop.',
-              'The phone falls short. The laptop alone could sign.',
-              `Phone and spare keep weight ${bounds.remaining}. No device can sign alone.`,
+              'Keep two devices available after one loss.',
+              'Now try losing the whole laptop.',
+              'The phone alone falls short. The laptop alone could sign.',
+              `The phone and spare still have weight ${bounds.remaining}. No device can sign alone.`,
             ][step]
           }
         </p>
@@ -106,7 +106,7 @@ export function QuickDrill({ finish }: { finish: () => void }) {
           <ArrowRight />
         </button>
       </div>
-      <small>Simulation only. Rehearsal unchanged.</small>
+      <small>Your rehearsal stays unchanged.</small>
     </div>
   )
 }

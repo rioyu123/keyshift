@@ -64,12 +64,12 @@ it('counts each phone once in all 16 prepared combinations', () => {
     if ([7, 11, 13, 14].includes(mask)) {
       const name = ['Maya', 'Leo', 'Sam', 'Ava'].find((_, i) => !(mask & (1 << i)))
       const heading = screen.getByRole('heading', { level: 1 }).textContent
-      expect(heading).toBe(name === 'Maya' ? 'Same loss. 3 votes left.' : name + ' is offline.')
+      expect(heading).toBe(name === 'Maya' ? 'Same loss, 3 votes left.' : name + ' is offline.')
     }
     const newVotes = mask.toString(2).split('1').length - 1
     const oldVotes = (mask & 1 ? 2 : 0) + (mask & 2 ? 1 : 0) + (mask & 4 ? 1 : 0)
     expectVotes(newVotes)
-    const example = screen.getByText('The trade-off.').parentElement?.textContent || ''
+    const example = screen.getByText('What changes for Maya?').parentElement?.textContent || ''
     if (newVotes < 2) expect(example).toContain('No available pair')
     else if (newVotes === 4) expect(example).toContain('Any two teammates')
     else if (newVotes === 3) {
@@ -135,7 +135,7 @@ it('shows the departing vote in transit until it reaches Ava', () => {
     act(() => token.onfinish!())
     expect(screen.getByText('Ava').parentElement?.textContent).toBe('Ava1 vote')
     expect(screen.getByText('Maya').parentElement?.textContent).toBe('Maya1 vote')
-    expect(screen.getByText('Four votes. Four phones.')).toBeTruthy()
+    expect(screen.getByText('Four phones, one vote each.')).toBeTruthy()
     expect(next().textContent).toContain('Replay the loss')
     expect(screen.getByText('Lose any phone and keep 3 votes.')).toBeTruthy()
     fireEvent.click(next())

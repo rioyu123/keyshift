@@ -131,8 +131,8 @@ function SignerSwitch({
       aria-label={s.name + ' available'}
       aria-description={
         prior === 0
-          ? 'Simulated availability after approval only.'
-          : 'Simulate this key being available. No account changes.'
+          ? 'Only available after approval in this simulation.'
+          : 'Simulate access to this key. No account changes.'
       }
       title={s.name + ' · ' + shortKey(s.id) + (s.master ? ' · Master key' : '')}
       onClick={toggle}
@@ -202,11 +202,11 @@ export function Diagram({ data, setLost, view, details, edit, load }: Props) {
   const one = lost.length === 1 ? names(policy, lost) : ''
   const notice = !payment.allowed
     ? rotation.allowed
-      ? 'You can change signers, but payment authorization falls short.'
+      ? 'You can change signers, but you can’t pay.'
       : 'Payments and signer changes are both blocked.'
     : !rotation.allowed
       ? 'Payments still work, but you can’t replace ' + (one || 'a signer') + '.'
-      : 'There is enough weight for payments and signer changes.'
+      : 'Enough weight to pay and change signers.'
   const positive = preview ? canChange : rotation.allowed && payment.allowed
   const roomy = size > 5
   return (
@@ -395,10 +395,10 @@ export function Diagram({ data, setLost, view, details, edit, load }: Props) {
                 </span>
                 <small>
                   {canChange
-                    ? 'Existing signers can approve. Verify access first.'
+                    ? 'Current keys can approve. Verify access first.'
                     : 'Restore ' +
                       current.rotation.shortfall +
-                      ' more from existing signers. New keys can’t self-approve.'}
+                      ' more from current signers. New keys can’t approve themselves.'}
                 </small>
               </>
             ) : (
@@ -451,7 +451,7 @@ export function Diagram({ data, setLost, view, details, edit, load }: Props) {
       {proposed && identical && (
         <section className="note">
           <h3>Start with a copy of the current policy</h3>
-          <p>Edit Proposed. Current stays intact.</p>
+          <p>Edit Proposed without changing Current.</p>
           <button className="link" onClick={edit}>
             Edit proposal <ArrowRight />
           </button>
@@ -512,7 +512,7 @@ export function Diagram({ data, setLost, view, details, edit, load }: Props) {
             {blocked} of {single.length} {blocked === 1 ? 'blocks' : 'block'} replacement
           </span>
         </div>
-        <p id="loss-scope">One missing key per row. Select a row to replay.</p>
+        <p id="loss-scope">Select a row to try losing that key.</p>
         <div className="table-wrap">
           <table aria-describedby="loss-scope">
             <thead>

@@ -57,7 +57,7 @@ it('supports direct controls, backtracking and keyboard restart', () => {
   click('Simulate laptop loss')
   check(2, 'A + C can pay')
   fireEvent.keyDown(window, { key: 'r' })
-  expect(screen.getByText('Three keys. Two devices.')).toBeTruthy()
+  expect(screen.getByText('Three keys on two devices')).toBeTruthy()
 })
 it('connects the optional example to the simulator and team walkthrough', () => {
   render(<LidTest film={false} openSimulator={() => {}} />)

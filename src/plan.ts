@@ -149,7 +149,7 @@ function stroops(v: unknown) {
 }
 function count(n: unknown) {
   if (typeof n !== 'number' || !Number.isSafeInteger(n) || n < 0)
-    throw Error('Incomplete Horizon reserve data.')
+    throw Error('Horizon returned incomplete reserve data.')
   return BigInt(n)
 }
 type Balance = { asset_type: string; balance: string; selling_liabilities: string }
@@ -192,7 +192,7 @@ export async function readLedger(signal: AbortSignal) {
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
   })
-  if (!response.ok) throw Error('Cannot check Testnet base reserve.')
+  if (!response.ok) throw Error('Couldn’t check the Testnet base reserve.')
   const ledger = (await response.json())._embedded.records[0]
   const closed = Date.parse(ledger.closed_at)
   if (!Number.isFinite(closed) || Math.abs(closed - Date.now()) > 90000)

@@ -101,7 +101,9 @@ export function Loader({
           const p = await fetchAccount(address.trim(), abort.signal)
           if (!abort.signal.aborted) onLoad(p, address.trim())
         } catch (err) {
-          setFault(abort.signal.aborted ? 'Request timed out. Try again.' : (err as Error).message)
+          setFault(
+            abort.signal.aborted ? 'Testnet Horizon timed out. Try again.' : (err as Error).message,
+          )
         } finally {
           clearTimeout(timer)
           setPending(false)
@@ -151,7 +153,7 @@ export function Loader({
         </button>{' '}
         with an invitation from your coordinator.
       </p>
-      <p>Loading resets your rehearsal. Demo shows the earlier policy.</p>
+      <p>Loading resets the rehearsal. Reset demo restores the original policy.</p>
       <div className="actions">
         <button type="button" className="btn" onClick={reset}>
           <RotateCcw /> Reset demo
@@ -188,8 +190,7 @@ export function Editor({ state, save }: EditProps) {
       onSubmit={(e) => {
         e.preventDefault()
         try {
-          if (candidate)
-            throw Error('Click Add public key or clear the pending address before applying.')
+          if (candidate) throw Error('Select Add public key or clear the address first.')
           validate(draft)
           const used = new Set(
             draft.signers.map((s) => s.name.trim().toLowerCase()).filter(Boolean),
@@ -208,7 +209,7 @@ export function Editor({ state, save }: EditProps) {
         Local simulation only.{' '}
         {state.view === 'current'
           ? 'Changing keys, weights or thresholds resets Proposed.'
-          : 'Editing Proposed keeps Current intact.'}{' '}
+          : 'Editing Proposed leaves Current unchanged.'}{' '}
         Matching labels group keys on one device.
       </p>
       <div className="thresholds">
@@ -322,7 +323,8 @@ export function Editor({ state, save }: EditProps) {
             type="button"
             onClick={async () => {
               const { isPublicAddress } = await import('./addresses')
-              if (!isPublicAddress(candidate)) return setError('Invalid public address.')
+              if (!isPublicAddress(candidate))
+                return setError('Enter a valid Stellar public G-address.')
               if (draft.signers.some((s) => s.id === candidate))
                 return setError('That key is already included.')
               setDraft({
@@ -372,7 +374,7 @@ export function Details({ state }: { state: Workspace }) {
   const result = assess(p, presentIds(p, state.offline))
   return (
     <>
-      <p>One classic account signs both transaction and operations. Toggles assume access.</p>
+      <p>All operations use one classic account. Key access is assumed.</p>
       <p>
         Source {p.low} · Payments {p.medium} · Signer changes {p.high}. Both actions also require
         the source threshold and at least one signature.
@@ -385,14 +387,14 @@ export function Details({ state }: { state: Workspace }) {
           </div>
           <p>
             {g.allowed
-              ? 'One sufficient set is ' + names(p, g.quorum) + '.'
+              ? 'One signing group is ' + names(p, g.quorum) + '.'
               : g.shortfall + ' more signing weight needed.'}
           </p>
         </div>
       ))}
       <p>
-        We count up to 20 strongest Ed25519 keys per envelope. Replacing the master sets its weight
-        to 0 and adds a signer. New keys can’t approve themselves.
+        Keyshift counts up to 20 Ed25519 keys per envelope, highest weight first. Replacing the
+        master key sets its weight to 0 and adds a signer. New keys can’t approve themselves.
       </p>
       <p>
         “Allowed” checks signing weight only. Balance, reserve, fees and preconditions still apply.

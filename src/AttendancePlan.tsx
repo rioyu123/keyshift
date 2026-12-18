@@ -21,15 +21,15 @@ export function AttendancePlan({ state, present, goals, practice }: Props) {
       <p>
         {n
           ? `After losing ${n} device${n === 1 ? '' : 's'}, the respondents retain at least`
-          : 'The respondents currently have'}{' '}
+          : 'These signers have'}{' '}
         <b>{r.remaining} signing weight</b>. Covering both actions requires {r.target}.
       </p>
       {r.lost.length > 0 && <p>Worst case for these replies · {r.lost.join(' + ')} unavailable.</p>}
       {r.ids === null ? (
         <p className="bad">
           {n
-            ? 'Even all active keys fall short after this loss. Review the device groups or policy.'
-            : 'Even all active keys together fall short. Review the signing policy.'}
+            ? 'All active keys still fall short after this loss. Review device groups or policy.'
+            : 'All active keys combined still fall short. Review the signing policy.'}
         </p>
       ) : r.ids.length ? (
         <p>
@@ -40,16 +40,16 @@ export function AttendancePlan({ state, present, goals, practice }: Props) {
       ) : (
         <p className="ok">
           {n
-            ? 'The replies cover both actions after the selected loss.'
+            ? 'These replies cover both actions after the loss.'
             : 'The replies cover both actions now. No loss was tested.'}
         </p>
       )}
       {!r.meetsDeviceMinimums && (
         <p className="bad">
-          The full policy allows too few devices to act. More check-ins cannot fix that.
+          Your policy allows fewer devices to sign than intended. More check-ins won’t fix that.
         </p>
       )}
-      <p>Check-ins don’t prove device independence. Unchecked keys keep authority.</p>
+      <p>Check-ins can’t prove separate custody. Unchecked keys keep their authority.</p>
     </section>
   )
 }

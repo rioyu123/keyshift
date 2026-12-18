@@ -49,13 +49,13 @@ export function DeviceDrill({
         )}
       </div>
       <p>
-        {r.devices} assumed devices · All keys start online. Matching labels share a device. Blanks
-        count separately.
+        {r.devices} assumed devices · All keys start online. Same label, same device. Blanks count
+        separately.
       </p>
       <div className="metrics">
         <div>
           <b>{fail.count}</b>
-          <span>Losses to block replacement (min)</span>
+          <span>Fewest losses to block replacement</span>
         </div>
         <div>
           <b>
@@ -68,7 +68,7 @@ export function DeviceDrill({
           <span>Blocked by two losses</span>
         </div>
       </div>
-      <p>{example} Combinations only, not probabilities.</p>
+      <p>{example} Counts show combinations, not likelihood.</p>
       <div className="risk-actions">
         <button className="link" onClick={test}>
           Find feasible thresholds <ArrowRight />

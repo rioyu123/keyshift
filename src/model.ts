@@ -188,6 +188,6 @@ export async function checkFresh(policy: Policy, signal?: AbortSignal) {
   const address = policy.signers.find((s) => s.master)!.id
   const snapshot = await fetchSnapshot(address, signal)
   if (!samePolicy(policy, snapshot.policy))
-    throw Error('Signing policy changed on Testnet. Load the account again before proceeding.')
+    throw Error('Signing policy changed on Testnet. Load the account again to continue.')
   return snapshot
 }

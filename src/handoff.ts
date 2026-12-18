@@ -102,7 +102,7 @@ export async function confirmTeam(data = handoff) {
         redirect: 'error',
         signal,
       })
-      if (!res.ok) throw Error('Testnet receipt unavailable.')
+      if (!res.ok) throw Error('Couldn’t load the Testnet receipt.')
       const row = await res.json()
       if (
         row.successful !== true ||
@@ -110,7 +110,7 @@ export async function confirmTeam(data = handoff) {
         row.hash !== record.hash ||
         row.envelope_xdr !== record.envelope
       )
-        throw Error('Unexpected Testnet receipt.')
+        throw Error('The Testnet receipt doesn’t match this handover.')
     }),
   )
 }

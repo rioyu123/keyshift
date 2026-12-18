@@ -61,7 +61,7 @@ export default function Evidence({ replay }: { replay: () => void }) {
           ' archived transactions.',
       )
     } catch (e) {
-      setLocal('Verification failed. ' + (e as Error).message)
+      setLocal('Couldn’t verify the saved record. ' + (e as Error).message)
     }
   }, [])
   async function compare() {
@@ -75,7 +75,7 @@ export default function Evidence({ replay }: { replay: () => void }) {
           ' receipts match Stellar Testnet Horizon, including the signature lists and results.',
       )
     } catch (err) {
-      setOnline('Could not confirm all receipts. ' + (err as Error).message)
+      setOnline('Could not confirm all receipts on Testnet Horizon. ' + (err as Error).message)
     } finally {
       setBusy(false)
     }
@@ -105,7 +105,7 @@ export default function Evidence({ replay }: { replay: () => void }) {
             {busy ? 'Checking…' : 'Compare with Horizon'}
           </button>
         </div>
-        <p>Local signature check. Only the network confirms inclusion. Testnet can reset.</p>
+        <p>Signatures checked locally. Only the network confirms inclusion. Testnet can reset.</p>
         {online && (
           <p role="status" className={online.startsWith('All') ? 'ok' : 'bad'}>
             {online}
@@ -130,7 +130,7 @@ export default function Evidence({ replay }: { replay: () => void }) {
                 {s.signedBy.join(' + ')} ·{' '}
                 {s.ledger
                   ? s.feeChargedStroops + ' stroops in fees'
-                  : 'op_bad_auth · No fee or sequence consumed'}
+                  : 'op_bad_auth · No fee or sequence number used'}
               </p>
               {s.ledger && s.url ? (
                 <ReceiptLink hash={s.hash} url={s.url} />
@@ -146,16 +146,15 @@ export default function Evidence({ replay }: { replay: () => void }) {
       </ol>
       <section className="note">
         <h3>Rebuild the two changes</h3>
-        <p>Compare reconstructed transactions with the signed Testnet archive.</p>
+        <p>Compare each rebuilt transaction with its signed original.</p>
         <Replay stage="rebalance" />
         <Replay stage="replace" />
         <details className="compact-info">
           <summary>Why the order matters</summary>
           <p>
-            Finance and Backup reached the payment threshold of 2. Adding a signer needed 3. Owner
-            had to come back to authorize the change with Finance. Only then could the three other
-            keys disable the master and add Replacement without Owner. The account ID stayed the
-            same.
+            Finance and Backup could pay with 2 votes. Adding a signer took 3. Owner and Finance
+            approved the change first. The other three keys then disabled the master key and added
+            Replacement on the same account.
           </p>
         </details>
         <button className="link" onClick={replay}>

@@ -17,32 +17,28 @@ const groupNames = (split: boolean) => ({
   C: split ? 'Backup phone' : 'Laptop',
 })
 const copy = [
-  [
-    'Three keys. Two devices.',
-    'Each key has one vote. Any 2 can approve a payment.',
-    'Lose the laptop',
-  ],
+  ['Three keys on two devices', 'One vote per key. Any 2 can pay.', 'Lose the laptop'],
   [
     'Laptop lost. Payment blocked.',
-    'You lost B and C. A alone isn’t enough.',
+    'B and C went offline. A alone isn’t enough.',
     'Rewind before the loss',
     'Back',
   ],
   [
-    'Rewind. Move key C.',
-    'Put C on a separate device before the loss.',
+    'Move key C before the loss',
+    'Give C its own device before the loss.',
     'Move C to backup phone',
     'Back',
   ],
   [
-    'Three keys. Three devices.',
-    'Lose the same laptop. Can you still pay?',
+    'Three keys on three devices',
+    'Lose the same laptop. Can you pay?',
     'Lose the laptop again',
     'Back',
   ],
   [
     'Same loss. You can still pay.',
-    'A and C survived on separate devices. That’s 2-of-3 multisig.',
+    'A and C can still sign. That’s 2 of 3 keys.',
     '',
     'Replay drill',
   ],
@@ -73,7 +69,7 @@ function Film() {
   return (
     <dialog
       className="lid-film"
-      aria-label="Keyshift film"
+      aria-label="Keyshift demo video"
       ref={ref}
       onCancel={(event) => {
         event.preventDefault()

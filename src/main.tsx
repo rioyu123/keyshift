@@ -148,7 +148,7 @@ export function App() {
               <Calendar aria-hidden /> Check-in
             </button>
           </nav>
-          <span className="network" title="Network scope only. The rehearsal runs locally.">
+          <span className="network" title="Rehearsals are local. Live checks use Stellar Testnet.">
             Stellar Testnet
           </span>
           <button
@@ -191,7 +191,7 @@ export function App() {
               replay={() => {
                 if (
                   (data === start && goals === defaults) ||
-                  window.confirm('Reset local policy, device groups and rehearsal to the demo?')
+                  window.confirm('Reset the policy, device groups and rehearsal to the demo?')
                 )
                   reset()
               }}
@@ -224,7 +224,7 @@ export function App() {
                       data.offline.length === 1 &&
                       data.offline[0] === keys.Owner
                     ? owner + ' is missing. Preview adding a spare key.'
-                    : 'Toggle any key to test a loss.'}
+                    : 'Switch a key off to test a loss.'}
               </p>
             </div>
             <Diagram
@@ -255,7 +255,7 @@ export function App() {
                     ? 'Verify fresh SEP-0053 signatures for the snapshot read at ' +
                       new Date(data.readAt!).toLocaleTimeString() +
                       '. Reload if the account has changed.'
-                    : 'Practice with temporary keys or load a Testnet account.'}
+                    : 'Try temporary keys or load a Testnet account.'}
                 </p>
               </div>
               <button className="btn" onClick={() => setModal('check')}>

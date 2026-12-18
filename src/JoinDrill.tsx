@@ -65,7 +65,7 @@ export default function JoinDrill() {
         <>
           <h3>Testnet policy matched</h3>
           <p>
-            Verify account, signer and request through a trusted channel. A match doesn’t identify
+            Confirm the account, signer and request over a trusted channel. A match doesn’t identify
             the sender.
           </p>
           <p>

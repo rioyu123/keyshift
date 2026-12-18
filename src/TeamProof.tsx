@@ -50,10 +50,10 @@ function Recording({ sample }: { sample: typeof original }) {
             downloadJson(sample === release ? 'handoff-release.json' : 'handoff.json', sample)
           }
         >
-          <Download /> Save handover proof
+          <Download /> Save handover record
         </button>
       </div>
-      <p>Automated Testnet drill · Four sessions, temporary keys, no user wallet.</p>
+      <p>Automated Testnet drill · Four sessions, temporary keys, no wallet.</p>
       <div className="risk-actions">
         <a href={horizon + '/transactions/' + sample.setup.hash} target="_blank" rel="noreferrer">
           Setup · {sample.setup.ledger} <ExternalLink />

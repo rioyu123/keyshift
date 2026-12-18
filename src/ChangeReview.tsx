@@ -62,14 +62,13 @@ function Artifact({ draft, historical }: { draft: Draft; historical: boolean }) 
         )}
         <pre>{draft.unsigned}</pre>
         <p>
-          The XDR has no signatures. Stellar envelopes do not store the network name. This digest
-          uses the Testnet passphrase.
+          Unsigned envelope. The network isn’t stored in XDR. This hash uses the Testnet passphrase.
         </p>
       </details>
       {!historical && (
         <p>
           {elapsed
-            ? 'Past the time limit on this device. Build again for fresh bounds.'
+            ? 'Expired by this device’s clock. Rebuild to reset the time window.'
             : 'Expires at ' +
               new Date(draft.maxTime * 1000).toLocaleTimeString() +
               '. Recheck every field before signing.'}
@@ -108,7 +107,7 @@ function Artifact({ draft, historical }: { draft: Draft; historical: boolean }) 
               }
               try {
                 await navigator.clipboard.writeText(draft.unsigned)
-                setCopy('Copied the unsigned envelope. Use only with a Testnet XDR viewer.')
+                setCopy('Unsigned envelope copied. Use only with a Testnet XDR viewer.')
               } catch {
                 setCopy('Open Inspect and copy the unsigned envelope manually.')
               }
@@ -153,9 +152,9 @@ export function Replay({ stage }: { stage: 'rebalance' | 'replace' }) {
             Exact match · Ledger {replay.ledger}
           </strong>
           <p>
-            Keyshift derived SetOptions from the two policies. The signing bytes and hash match the
-            archived transaction. {replay.signedBy.join(' + ')} signed with weight {replay.weight}{' '}
-            of {replay.required} required by the old policy.
+            The rebuilt SetOptions signing bytes and hash match the archive.{' '}
+            {replay.signedBy.join(' + ')} signed with weight {replay.weight} of {replay.required}{' '}
+            required by the old policy.
           </p>
           <Artifact draft={replay.build} historical />
           <Returned
@@ -178,12 +177,7 @@ export default function ChangeReview({ data }: { data: Workspace }) {
   const recorded =
     !data.readAt && samePolicy(original, data.current) && samePolicy(prepared, data.proposed)
   if (!recorded && !data.readAt)
-    return (
-      <p>
-        This is a local simulation. Load a Testnet account and edit Proposed to build an unsigned
-        change.
-      </p>
-    )
+    return <p>Load a Testnet account and edit Proposed to build an unsigned draft.</p>
   return (
     <div className="review">
       <h3>Review the transaction</h3>
@@ -240,8 +234,8 @@ export default function ChangeReview({ data }: { data: Workspace }) {
           </button>
           {!canAuthorize && (
             <p>
-              Review missing keys under Current. Restore enough current signing weight first.
-              Missing here: {names(data.current, presentIds(data.current, data.offline)) || 'none'}.
+              Restore enough signing weight under Current. Missing keys ·{' '}
+              {names(data.current, presentIds(data.current, data.offline)) || 'none'}.
             </p>
           )}
           {error && (
