@@ -1,0 +1,6 @@
+{
+  "format": "keyshift-device-policy/1",
+  "targets": { "pay": 2, "change": 2, "losses": 1 },
+  "current": { "low": 20, "medium": 20, "high": 20, "devices": [[10, 10], [10]] },
+  "proposed": { "low": 20, "medium": 20, "high": 20, "devices": [[10], [10], [10]] }
+}

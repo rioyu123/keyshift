@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.mp4 binary
+# Preserve verbatim bytes for the static files copied directly into dist.
+public/** -text

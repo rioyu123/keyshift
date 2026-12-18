@@ -1,0 +1,163 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "accountId": "GCAFC4H57WDOBEJNNRV3HSZ544P6S524YC34PT2O5FY537QDNLHL3XUW",
+  "recipientId": "GC3MOID5FBFZQ2OK4UES4SPYJZQN6YP4KY6OIYMC77KFIL7HF3WG6TKA",
+  "signerKeys": {
+    "Owner": "GCAFC4H57WDOBEJNNRV3HSZ544P6S524YC34PT2O5FY537QDNLHL3XUW",
+    "Finance": "GBPLRGNOZD4IIVTJKW5BAAJBKSBRDEFCUKMYTD5BRLPHME2I7FRCBW26",
+    "Backup": "GCZ64W5IGSVAPHZXZS2I2PBATAMESGH4X2FVZHHSBYKSI2JXGEYNV2JQ",
+    "Reserve": "GBITEYQGBNEV3Y3TMY7FOTM7YJCPY52UDSP7LGQURIDH7IWISZRB63TR",
+    "Replacement": "GB4PRSP5URHVRLCYYV2LVWTBV3X5PCS4IFMSEOMFIF6HICCQ66CBD5QG"
+  },
+  "thresholds": {
+    "low": 1,
+    "medium": 2,
+    "high": 3
+  },
+  "paymentStroops": 1,
+  "steps": [
+    {
+      "id": "setup",
+      "title": "Configure the account and create the test recipient",
+      "hash": "2cdb0fefc63c20f90dbf70dae44ff1fcce751a47be125d922a5ca588840b5a36",
+      "ledger": 6298284,
+      "closedAt": "2026-12-17T13:44:34Z",
+      "status": "success",
+      "transactionCode": "tx_success",
+      "operationCodes": [
+        "op_success",
+        "op_success",
+        "op_success"
+      ],
+      "signedBy": [
+        "Owner"
+      ],
+      "sequence": "27050919505952769",
+      "operationCount": 3,
+      "feeChargedStroops": 300,
+      "weights": {
+        "Owner": 2,
+        "Finance": 1,
+        "Backup": 1,
+        "Reserve": 0,
+        "Replacement": 0
+      },
+      "httpStatus": 200,
+      "url": "https://horizon-testnet.stellar.org/transactions/2cdb0fefc63c20f90dbf70dae44ff1fcce751a47be125d922a5ca588840b5a36"
+    },
+    {
+      "id": "payment",
+      "title": "Send one stroop without Owner",
+      "hash": "cffb4f832303cc5843bcf1fe3fb6ef104fd4cda1efeb4cdfe61afe7e1f002f89",
+      "ledger": 6298285,
+      "closedAt": "2026-12-17T13:44:39Z",
+      "status": "success",
+      "transactionCode": "tx_success",
+      "operationCodes": [
+        "op_success"
+      ],
+      "signedBy": [
+        "Finance",
+        "Backup"
+      ],
+      "sequence": "27050919505952770",
+      "operationCount": 1,
+      "feeChargedStroops": 100,
+      "weights": {
+        "Owner": 2,
+        "Finance": 1,
+        "Backup": 1,
+        "Reserve": 0,
+        "Replacement": 0
+      },
+      "httpStatus": 200,
+      "url": "https://horizon-testnet.stellar.org/transactions/cffb4f832303cc5843bcf1fe3fb6ef104fd4cda1efeb4cdfe61afe7e1f002f89"
+    },
+    {
+      "id": "add-denied",
+      "title": "Try to add Reserve without Owner",
+      "hash": "4d0ebf4a22fb2ac0e3744fad5ce382f4fa1e5d477edf627371b297fae4d74ecf",
+      "ledger": null,
+      "closedAt": null,
+      "status": "rejected",
+      "transactionCode": "tx_failed",
+      "operationCodes": [
+        "op_bad_auth"
+      ],
+      "signedBy": [
+        "Finance",
+        "Backup"
+      ],
+      "sequence": "27050919505952771",
+      "operationCount": 1,
+      "feeChargedStroops": 0,
+      "weights": {
+        "Owner": 2,
+        "Finance": 1,
+        "Backup": 1,
+        "Reserve": 0,
+        "Replacement": 0
+      },
+      "httpStatus": 400,
+      "url": null
+    },
+    {
+      "id": "rebalance",
+      "title": "Reduce Owner to one and add Reserve",
+      "hash": "98caa26f8d23ed10b1e519d8b97683d053f6bc86612758d3a47e446a7c875e9d",
+      "ledger": 6298289,
+      "closedAt": "2026-12-17T13:44:59Z",
+      "status": "success",
+      "transactionCode": "tx_success",
+      "operationCodes": [
+        "op_success"
+      ],
+      "signedBy": [
+        "Owner",
+        "Finance"
+      ],
+      "sequence": "27050919505952771",
+      "operationCount": 1,
+      "feeChargedStroops": 100,
+      "weights": {
+        "Owner": 1,
+        "Finance": 1,
+        "Backup": 1,
+        "Reserve": 1,
+        "Replacement": 0
+      },
+      "httpStatus": 200,
+      "url": "https://horizon-testnet.stellar.org/transactions/98caa26f8d23ed10b1e519d8b97683d053f6bc86612758d3a47e446a7c875e9d"
+    },
+    {
+      "id": "replace",
+      "title": "Disable the master key and add Replacement",
+      "hash": "2401e29da9d27d950db547f174b528e142b356813c6ea9be68ec87f06622790e",
+      "ledger": 6298290,
+      "closedAt": "2026-12-17T13:45:04Z",
+      "status": "success",
+      "transactionCode": "tx_success",
+      "operationCodes": [
+        "op_success"
+      ],
+      "signedBy": [
+        "Finance",
+        "Backup",
+        "Reserve"
+      ],
+      "sequence": "27050919505952772",
+      "operationCount": 1,
+      "feeChargedStroops": 100,
+      "weights": {
+        "Owner": 0,
+        "Finance": 1,
+        "Backup": 1,
+        "Reserve": 1,
+        "Replacement": 1
+      },
+      "httpStatus": 200,
+      "url": "https://horizon-testnet.stellar.org/transactions/2401e29da9d27d950db547f174b528e142b356813c6ea9be68ec87f06622790e"
+    }
+  ]
+}

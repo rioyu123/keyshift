@@ -1,0 +1,7 @@
+{
+  "format": "keyshift-device-policy/2",
+  "assumptions": "Device groups are assumptions. Unlabelled keys count separately. Independent custody is unverified.",
+  "targets": { "pay": 2, "change": 3, "losses": 1 },
+  "current": { "low": 1, "medium": 2, "high": 3, "devices": [[2], [1], [1]] },
+  "proposed": { "low": 1, "medium": 2, "high": 3, "devices": [[1], [1], [1], [1]] }
+}
