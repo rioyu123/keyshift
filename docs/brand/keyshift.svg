@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="258" viewBox="0 0 1120 258" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Keyshift · Stellar multisig rehearsal</title>
+  <defs>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4bcff"/><stop offset="1" stop-color="#6548f5"/></linearGradient>
+    <linearGradient id="wing" x1=".25" y1="1" x2="1" y2="0"><stop stop-color="#79e5ff"/><stop offset="1" stop-color="#8c80ff"/></linearGradient>
+    <linearGradient id="night" x2="1" y2=".5">
+      <stop stop-color="#101127"/><stop offset=".65" stop-color="#191a40"/><stop offset="1" stop-color="#101429"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#6652fd" stop-opacity=".8"/><stop offset="1" stop-color="#5641ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".94" y2=".82">
+      <stop stop-color="#bdeaff" stop-opacity=".85"/><stop offset=".23" stop-color="#827bfe" stop-opacity=".62"/>
+      <stop offset=".67" stop-color="#4931cc" stop-opacity=".42"/><stop offset="1" stop-color="#bcb6ff" stop-opacity=".64"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".28">
+      <stop stop-color="#9fa0ff"/><stop offset=".25" stop-color="#effdff"/><stop offset=".72" stop-color="#9279ff"/><stop offset="1" stop-color="#99e1ff"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#b4c7ff" opacity=".36"/>
+    </pattern>
+    <clipPath id="crop"><rect width="1120" height="258" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect width="1120" height="258" fill="url(#night)"/>
+    <ellipse cx="869" cy="157" rx="316" ry="218" fill="url(#bloom)"/>
+    <rect x="600" width="520" height="258" fill="url(#dots)"/>
+    <g transform="translate(852 130) rotate(-23)" stroke="#c4c9ff">
+      <ellipse rx="360" ry="109" opacity=".24"/>
+      <ellipse rx="403" ry="145" opacity=".13"/>
+      <ellipse rx="285" ry="81" opacity=".32"/>
+      <circle cx="-212" cy="54" r="4" fill="#b7caff"/>
+      <circle cx="195" cy="-59" r="3" fill="#b0f6ff"/>
+    </g>
+    <g transform="matrix(.92 .39 -.92 .39 861 181)" stroke="url(#rim)" stroke-width="2">
+      <rect x="-82" y="-82" width="164" height="164" rx="28" fill="#272064"/>
+      <rect x="-89" y="-89" width="164" height="164" rx="28" fill="url(#glass)"/>
+      <rect x="-142" y="-142" width="164" height="164" rx="28" fill="#251f71" fill-opacity=".6"/>
+      <rect x="-149" y="-149" width="164" height="164" rx="28" fill="url(#glass)"/>
+      <rect x="-202" y="-202" width="164" height="164" rx="28" fill="#5842cc" fill-opacity=".6"/>
+      <rect x="-209" y="-209" width="164" height="164" rx="28" fill="url(#glass)"/>
+      <rect x="-200" y="-200" width="146" height="146" rx="22" opacity=".43" stroke-width="1"/>
+    </g>
+    <g fill="none" stroke="#f3faff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="827" cy="66" rx="23" ry="12"/>
+      <path d="m846 74 55 24m-27-11 15-7m-1 13 15-7"/>
+    </g>
+    <g transform="translate(61 65) scale(1.85)">
+      <path d="M23 1 38 18 23 37 11 22Z" fill="url(#fold)"/>
+  <path d="M1 16.5 23 1v18L1 36Z" fill="url(#wing)"/>
+  <path d="M16 24.4 47 4.5v18L23 39l-7-8Z" fill="url(#fold)"/>
+  <path d="m23 1 10.6 12.1L23 20Z" fill="#412a98" opacity=".45"/>
+    </g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <text x="167" y="129" fill="#fafaff" font-size="80" font-weight="700" letter-spacing="-3.5">Keyshift</text>
+      <text x="64" y="193" fill="#c9cbf5" font-size="35" font-weight="500" letter-spacing=".2">Stellar multisig rehearsal</text>
+    </g>
+  </g>
+</svg>

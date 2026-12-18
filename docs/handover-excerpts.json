@@ -1,0 +1,71 @@
+[
+  {
+    "format": "keyshift/2",
+    "source": "Demo",
+    "current": {
+      "available": 2,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": false
+      }
+    },
+    "proposed": {
+      "available": 3,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": true
+      }
+    },
+    "canAuthorizePolicyChange": false
+  },
+  {
+    "format": "keyshift/2",
+    "source": "Demo",
+    "current": {
+      "available": 4,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": true
+      }
+    },
+    "proposed": {
+      "available": 4,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": true
+      }
+    },
+    "canAuthorizePolicyChange": true
+  },
+  {
+    "format": "keyshift/2",
+    "source": "Demo",
+    "current": {
+      "available": 3,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": true
+      }
+    },
+    "proposed": {
+      "available": 2,
+      "payment": {
+        "allowed": true
+      },
+      "rotation": {
+        "allowed": false
+      }
+    },
+    "canAuthorizePolicyChange": true
+  }
+]
