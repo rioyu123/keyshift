@@ -9,12 +9,12 @@
 Keyshift lets a treasury lead rehearse a Stellar multisig handover before collecting signatures. Check who can approve the change today, then see what the team could still do if a device went missing. Try it without a wallet or funds.
 
 <p align="center">
-  <a href="https://developers.stellar.org/docs/learn/fundamentals/transactions/signatures-multisig"><img src="docs/brand/stellar.svg" alt="Stellar Testnet" height="34"></a>
-  <a href="https://react.dev/"><img src="docs/brand/react.svg" alt="React 19" height="34"></a>
-  <a href="https://www.typescriptlang.org/"><img src="docs/brand/typescript.svg" alt="TypeScript" height="34"></a>
-  <a href="https://vite.dev/"><img src="docs/brand/vite.svg" alt="Vite 8" height="34"></a>
-  <a href="https://www.python.org/"><img src="docs/brand/python.svg" alt="Python 3.11" height="34"></a>
-  <a href="https://vitest.dev/"><img src="docs/brand/vitest.svg" alt="Vitest 5" height="34"></a>
+  <a href="https://developers.stellar.org/docs/learn/fundamentals/transactions/signatures-multisig"><img src="docs/brand/stellar.svg" alt="Stellar Testnet" height="30"></a>
+  <a href="https://react.dev/"><img src="docs/brand/react.svg" alt="React 19" height="30"></a>
+  <a href="https://www.typescriptlang.org/"><img src="docs/brand/typescript.svg" alt="TypeScript" height="30"></a>
+  <a href="https://vite.dev/"><img src="docs/brand/vite.svg" alt="Vite 8" height="30"></a>
+  <a href="https://www.python.org/"><img src="docs/brand/python.svg" alt="Python 3.11" height="30"></a>
+  <a href="https://vitest.dev/"><img src="docs/brand/vitest.svg" alt="Vitest 5" height="30"></a>
 </p>
 
 [![The same lost phone leaves three votes after the team prepares. Payments need two votes and adding a teammate needs three.](docs/maya.png)](https://keyshift.rioyu.workers.dev/)
