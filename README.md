@@ -4,9 +4,9 @@
 
 Keyshift lets Stellar treasury teams rehearse a lost device or a signer handover before it happens. Start with Maya’s team, switch phones off and compare two ways of assigning signing power. The walkthrough needs no wallet, account or funds.
 
-[Try the demo](https://keyshift.imyearn.workers.dev/) · [Open the simulator](https://keyshift.imyearn.workers.dev/#lab) · [Watch the 24-second laptop example](https://keyshift.imyearn.workers.dev/#film) · [Verify the Testnet records](proof/README.md)
+[Try the demo](https://keyshift.rioyu.workers.dev/) · [Open the simulator](https://keyshift.rioyu.workers.dev/#lab) · [Watch the 24-second laptop example](https://keyshift.rioyu.workers.dev/#film) · [Verify the Testnet records](proof/README.md)
 
-[![The same lost phone leaves three votes after the team prepares. Payments need two votes and adding a teammate needs three.](docs/maya.png)](https://keyshift.imyearn.workers.dev/)
+[![The same lost phone leaves three votes after the team prepares. Payments need two votes and adding a teammate needs three.](docs/maya.png)](https://keyshift.rioyu.workers.dev/)
 
 ## How to run
 
@@ -30,7 +30,7 @@ Open [localhost:5193](http://127.0.0.1:5193/). No environment variables or API k
 | Maya and Leo | 1 | 2 | Payments only |
 | Maya, Leo and Sam | 0 | 1 | Neither |
 
-A different [laptop exercise](https://keyshift.imyearn.workers.dev/#devices) holds the two-of-three payment rule fixed. Moving one key to a separate device changes the outcome when the same laptop goes missing.
+A different [laptop exercise](https://keyshift.rioyu.workers.dev/#devices) holds the two-of-three payment rule fixed. Moving one key to a separate device changes the outcome when the same laptop goes missing.
 
 ## What ran on Stellar
 
@@ -47,7 +47,7 @@ The earlier attempt to add a signer returned `op_bad_auth` before inclusion. The
 
 ## Review a real handover plan
 
-The [simulator](https://keyshift.imyearn.workers.dev/#lab) can group keys by device, compare thresholds, show who gains authority and check whether the current signers can approve a proposed change. It can export an unsigned draft and check a returned envelope locally. The browser never submits transactions.
+The [simulator](https://keyshift.rioyu.workers.dev/#lab) can group keys by device, compare thresholds, show who gains authority and check whether the current signers can approve a proposed change. It can export an unsigned draft and check a returned envelope locally. The browser never submits transactions.
 
 The people in the examples are fictional. The Testnet scripts used disposable keys. Practice check-ins are local simulations. A live check-in signs a short-lived message and does not approve a transaction. Separate keys can share a device, and a signature alone cannot prove independent custody.
 

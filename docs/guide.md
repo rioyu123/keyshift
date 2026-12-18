@@ -1,16 +1,16 @@
 # Keyshift field guide
 
-Start with [Maya’s lost phone](https://keyshift.imyearn.workers.dev/). On the last screen, open **Compare setups**. Switch any phone off to see how the original team and the team with Ava handle the same missing keys. The table uses the two archived Testnet policies and evaluates availability locally.
+Start with [Maya’s lost phone](https://keyshift.rioyu.workers.dev/). On the last screen, open **Compare setups**. Switch any phone off to see how the original team and the team with Ava handle the same missing keys. The table uses the two archived Testnet policies and evaluates availability locally.
 
-For a separate example, [lose a laptop](https://keyshift.imyearn.workers.dev/#devices) or [watch the 24-second film](https://keyshift.imyearn.workers.dev/#film). Any two of three equal keys can approve a payment. Move C to a backup phone before the loss and see why keeping devices separate matters. This example uses a different policy from Maya’s team.
+For a separate example, [lose a laptop](https://keyshift.rioyu.workers.dev/#devices) or [watch the 24-second film](https://keyshift.rioyu.workers.dev/#film). Any two of three equal keys can approve a payment. Move C to a backup phone before the loss and see why keeping devices separate matters. This example uses a different policy from Maya’s team.
 
-Maya’s exercise uses the same account rules as the [full simulator](https://keyshift.imyearn.workers.dev/#lab). Maya, Leo, Sam and Ava stand for Owner, Finance, Backup and Reserve. One vote means one unit of signing weight. The final screen lets you try any combination of unavailable phones. The Maya story assumes one key on each phone. The walkthrough never edits your simulator session.
+Maya’s exercise uses the same account rules as the [full simulator](https://keyshift.rioyu.workers.dev/#lab). Maya, Leo, Sam and Ava stand for Owner, Finance, Backup and Reserve. One vote means one unit of signing weight. The final screen lets you try any combination of unavailable phones. The Maya story assumes one key on each phone. The walkthrough never edits your simulator session.
 
 Choose **Try a safer setup**, **Move 1 vote to Ava**, then **Replay the loss**. Switch off Leo’s phone to see which actions still work. **See sample records** opens the archived Testnet records.
 
 **Could your treasury replace a missing signer if payments still worked?** Keyshift lets a Stellar team rehearse that question before a departure, a lost device or a change in custody. It runs in the browser and never submits a transaction. The full simulator starts at a real point in a Stellar Testnet account’s history. You can rebuild two past changes byte for byte, rehearse shared device losses and hand an unsigned change to another reviewer.
 
-**[Try the 60-second drill](https://keyshift.imyearn.workers.dev/#drill)**. Lose one key, then the laptop that holds two. Compare an alternative layout with the same signing rights. The sample opens without a wallet and leaves your rehearsal unchanged.
+**[Try the 60-second drill](https://keyshift.rioyu.workers.dev/#drill)**. Lose one key, then the laptop that holds two. Compare an alternative layout with the same signing rights. The sample opens without a wallet and leaves your rehearsal unchanged.
 
 | Rehearsal | Available weight | Pay (2) | Change signers (3) |
 |---|---:|---|---|
@@ -18,7 +18,7 @@ Choose **Try a safer setup**, **Move 1 vote to Ava**, then **Replay the loss**. 
 | Owner goes missing after the team prepares | 3 | Yes | Yes |
 | One laptop holds two of the four prepared keys and goes missing | 2 | Yes | No |
 
-[Open the live Testnet demo](https://keyshift.imyearn.workers.dev/). The built-in exercise needs no wallet or sign-in. To try it without sharing any account information, open the simulator and choose **See plan**, then put the two backups on one laptop. All calculations in that exercise run in the browser.
+[Open the live Testnet demo](https://keyshift.rioyu.workers.dev/). The built-in exercise needs no wallet or sign-in. To try it without sharing any account information, open the simulator and choose **See plan**, then put the two backups on one laptop. All calculations in that exercise run in the browser.
 
 In **Policy test**, each picker lists the device counts in reach across the two setups. If a device edit leaves an existing target out of reach, Keyshift keeps the target and warns you. The test assumes all keys are present before a loss. The approval check below the results uses the switches in Rehearsal.
 
@@ -98,7 +98,7 @@ Open [Keyshift on localhost](http://127.0.0.1:5193/). In Windows PowerShell 5, r
 
 ## Try it in a minute
 
-Open the [simulator](https://keyshift.imyearn.workers.dev/#lab) or use **Simulator** from the walkthrough.
+Open the [simulator](https://keyshift.rioyu.workers.dev/#lab) or use **Simulator** from the walkthrough.
 
 1. Start with **Owner** missing. Finance and Backup have 2 units of weight. Sending a payment requires 2 and changing a signer requires 3. Click either action for a sufficient signing set or a shortfall.
 2. Select **See plan**. With four equal-weight signers, every single-key loss leaves 3. Finance and Backup alone cannot install that policy. Select **Simulate return** to rehearse the approval. This changes availability only. The proposal stays a local draft. Review who gains signing power and who loses it.
